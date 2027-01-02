@@ -4,6 +4,7 @@ import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
+import tn.itbs.agri.producteurs.dto.AutorisationResponse;
 import tn.itbs.agri.producteurs.dto.ConsentementRequest;
 import tn.itbs.agri.producteurs.dto.ProducteurRequest;
 import tn.itbs.agri.producteurs.dto.ProducteurResponse;
@@ -27,6 +28,12 @@ public class ProducteurController {
     @GetMapping("/{id}")
     public ProducteurResponse trouver(@PathVariable Long id) {
         return producteurService.trouver(id);
+    }
+
+    /** Appele par DonneesPartagees (OpenFeign) pour verifier les autorisations d'un producteur. */
+    @GetMapping("/{id}/autorisation")
+    public AutorisationResponse autorisation(@PathVariable Long id) {
+        return producteurService.autorisation(id);
     }
 
     @PostMapping

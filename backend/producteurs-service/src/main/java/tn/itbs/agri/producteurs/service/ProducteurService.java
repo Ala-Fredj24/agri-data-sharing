@@ -3,6 +3,7 @@ package tn.itbs.agri.producteurs.service;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import tn.itbs.agri.producteurs.dto.AutorisationResponse;
 import tn.itbs.agri.producteurs.dto.ProducteurRequest;
 import tn.itbs.agri.producteurs.dto.ProducteurResponse;
 import tn.itbs.agri.producteurs.entity.Consentement;
@@ -29,6 +30,11 @@ public class ProducteurService {
     @Transactional(readOnly = true)
     public ProducteurResponse trouver(Long id) {
         return ProducteurResponse.from(charger(id));
+    }
+
+    @Transactional(readOnly = true)
+    public AutorisationResponse autorisation(Long id) {
+        return AutorisationResponse.from(charger(id));
     }
 
     public ProducteurResponse creer(ProducteurRequest req) {
